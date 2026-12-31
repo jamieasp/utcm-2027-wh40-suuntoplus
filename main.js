@@ -299,8 +299,8 @@ function onExerciseEnd(input, output) {
 function evaluate(input, output) {
   viewAge += 1;
 
-  var distM = (input && typeof input.Distance === "number" && input.Distance >= 0) ? input.Distance : 0;
-  var elapsedSec = (input && typeof input.Duration === "number" && input.Duration >= 0) ? input.Duration : 0;
+  var distM = (typeof input.Distance === "number" && input.Distance >= 0) ? input.Distance : 0;
+  var elapsedSec = (typeof input.Duration === "number" && input.Duration >= 0) ? input.Duration : 0;
 
   // Fallback: if watch starts delivering movement before onExerciseStart fires
   if (!exerciseStarted && (elapsedSec > 0 || distM > 0)) {

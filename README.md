@@ -41,22 +41,29 @@ Custom **SuuntoPlus Sports App** built for the **original Suunto Vertical** (280
 | **SP19** | `35.6 km` | `5:06:10` (`08:06`) | `4:40:07` (`07:40`) | `KEEP EATING` |
 | **FINISH** | `40.7 km` | `5:44:09` (`08:44`) | `5:15:00` (`08:15`) | `HOME` |
 
-## Testing & Sideloading to Suunto Vertical
+## Pre-Built `.fea` & Sideloading to Your Suunto Vertical
 
-### 1. Run Automated Logic & Contract Tests (Node.js)
-```bash
-node tests/simulate_race.js
-```
+A ready-to-install **`utcmwh40-o.fea`** binary (compiled with Suunto's official `suuntoplus-tools` for the original Suunto Vertical display `o` 280×280 and verified in Duktape with `0` errors, `0.0 B/tick` leak, and `31.0 KB` watch RAM vs `~75 KB` budget) is attached to the **[GitHub Releases](https://github.com/jamieasp/utcm-2027-wh40-suuntoplus/releases)** page.
 
-### 2. Build & Test in VS Code SuuntoPlus Editor
-1. Install the **SuuntoPlus Editor** extension (`Suunto.suuntoplus-editor`) in VS Code.
-2. Open this repository folder in VS Code. The extension detects `manifest.json` automatically under **SuuntoPlus Apps**.
-3. Click **Open in Simulator** and select the **Vertical (`o` — 280×280)** display to test sliders or replay a FIT/Suunto JSON workout file.
-4. Click **Build Sports App** to generate the `.fea` package.
+### Can I install it via the Suunto mobile app?
+**No** — the Suunto mobile app only installs apps published to the public SuuntoPlus Store. Private/custom `.fea` apps are sideloaded from a laptop via **VS Code + SuuntoPlus Editor** (either **wirelessly over Bluetooth** or via the charging cable).
 
-### 3. Sideload to Your Suunto Vertical
-> **Important:** Close **SuuntoLink** and **pause/disable Suunto mobile app syncing** (or temporarily unpair the mobile app) while sideloaded — otherwise the Suunto mobile app will overwrite custom sideloaded `.fea` apps on the next sync.
+### Easiest Install (Wireless via Bluetooth — No Cable Needed)
+1. Install **Visual Studio Code** and the **SuuntoPlus Editor** extension (`Suunto.suuntoplus-editor`).
+2. Download `utcmwh40-o.fea` from the latest **GitHub Release**.
+3. On your Suunto Vertical, temporarily unpair the mobile app (this also prevents the phone app from overwriting your custom `.fea`):
+   - **Settings → Connectivity → Paired devices → MobileApp → Forget**
+   - Make sure **Connectivity → Discovery** is enabled, and turn off Bluetooth on your phone while sideloading.
+4. In VS Code Settings, search for **SuuntoPlus** and tick **Enable Bluetooth** *(on macOS, also enter the last few digits of your watch's serial number in **macOS Bluetooth Serial**)*.
+5. Pair your watch in your laptop's Bluetooth settings; it will appear under **Suunto Watch** in VS Code's Explorer sidebar.
+6. Press `Ctrl+Shift+P` (or `Cmd+Shift+P` on macOS) → run **`SuuntoPlus: Add SuuntoPlus Binary to Watch`** → select `utcmwh40-o.fea`.
+7. On your watch: **Trail Running → Exercise options → SuuntoPlus → UTCM WH40**.
 
-1. Connect your Suunto Vertical via USB (or Bluetooth per SuuntoPlus Editor docs).
-2. In VS Code under **SuuntoPlus Apps**, click **Deploy to Watch** (watch icon).
-3. On your watch, select **Trail Running** → **Exercise options** → **SuuntoPlus** → enable **UTCM WH40**.
+> **Important before race day:** Do **not** re-pair/sync with the Suunto mobile app until **after** the race — a mobile app sync removes custom sideloaded `.fea` apps from the watch. (You can re-pair immediately after finishing to upload your race!)
+
+### Optional: Replay the Race in the Simulator
+- Run automated Node.js contract & race tests:
+  ```bash
+  node tests/simulate_race.js
+  ```
+- In VS Code **SuuntoPlus Simulator**, load `tests/utcm-2027-wh40-fast-sim.json` (the full 40.7 km `5:15:00` FAST profile) to watch every checkpoint, phase cue, and 25-minute fuel alert replay at high speed.

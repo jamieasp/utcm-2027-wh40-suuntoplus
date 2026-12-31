@@ -1,0 +1,44 @@
+{
+  "name": "UTCM WH40",
+  "version": "1.0",
+  "author": "Jamie Aspinall",
+  "description": "UTCM 2027 WH40 Pacer",
+  "type": "feature",
+  "usage": "workout",
+  "modificationTime": 1798728000,
+  "in": [
+    {
+      "name": "Distance",
+      "source": "/Activity/Move/-1/Distance/Current",
+      "type": "subscribe"
+    },
+    {
+      "name": "Duration",
+      "source": "/Activity/Move/-1/Duration/Current",
+      "type": "subscribe"
+    }
+  ],
+  "out": [
+    { "name": "checkpointIdx" },
+    { "name": "distRemM" },
+    { "name": "deltaSec" },
+    { "name": "etaElapsedSec" },
+    { "name": "fuelRemSec" },
+    { "name": "targetMode" },
+    { "name": "fuelAlerts" }
+  ],
+  "template": [
+    { "name": "t.html" },
+    { "name": "p.html" }
+  ],
+  "settings": [
+    {
+      "shownName": "Default target (0=PLAN 5:44, 1=FAST 5:15)",
+      "path": "appSettings.targetMode",
+      "type": "int",
+      "min": 0,
+      "max": 1,
+      "inputType": "slider"
+    }
+  ]
+}

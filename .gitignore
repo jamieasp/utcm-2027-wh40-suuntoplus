@@ -1,0 +1,6 @@
+*.fea
+*.dev
+*.wfa
+*.zip
+node_modules/
+.DS_Store

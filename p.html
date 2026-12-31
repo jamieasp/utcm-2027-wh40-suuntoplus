@@ -1,0 +1,22 @@
+<uiView>
+  <userInput>
+    <!-- Short press bottom button dismisses alert early; auto-dismisses after 12 s -->
+    <pushButton name="down" onClick="$.put('/Zapp/{zapp_index}/Event', 1, null, 'int32');" />
+  </userInput>
+
+  <div id="utcmAlert" class="cm-bg" style="width:100%;height:100%;">
+
+    <!-- Circular-friendly top accent bar (yellow for fuel, green for checkpoint) -->
+    <div id="pBar" style="width:100%;height:14%;top:0%;left:0%;background-color:#FFFF00;"></div>
+
+    <!-- Alert Header (FUEL NOW! or SPxx REACHED) -->
+    <div id="pTitle" class="sp-t-l p-hc" style="top:calc(30% - 50%e);color:#FFFF00;">FUEL NOW!</div>
+
+    <!-- Hero Alert Value (GEL #N or +/- MM:SS split) -->
+    <div id="pMain" class="sp-d-l p-hc f-num" style="top:calc(54% - 50%e);color:#FFFFFF;">GEL #1</div>
+
+    <!-- Action Cue / Next Phase -->
+    <div id="pSub" class="sp-t-m p-hc" style="top:calc(76% - 50%e);color:#CCCCCC;">25m · EAT + DRINK</div>
+
+  </div>
+</uiView>
